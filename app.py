@@ -1,5 +1,5 @@
 from board_generator import generate_board, LEVEL_TARGETS
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 from dictionary import load_dictionary
 from solver import find_words
 from scoring import score_word, score_words
@@ -13,6 +13,10 @@ try:
 except (OSError, ValueError) as error:
     WORDS = set()
     DICTIONARY_ERROR = str(error)
+    
+@app.get("/")
+def home():
+    return render_template("index.html")
 
 
 @app.get("/api/health")

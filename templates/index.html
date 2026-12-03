@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Hunt</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Word Hunt</h1>
+    <p>Find words by connecting neighboring letters. Diagonals count!</p>
+  </header>
+
+  <main class="game-layout">
+    <section class="panel controls-panel" aria-labelledby="game-settings-title">
+      <h2 id="game-settings-title">Game settings</h2>
+
+      <label for="level-select">Choose a level</label>
+      <select id="level-select">
+        <option value="1">Level 1 · Find at least 2 words</option>
+        <option value="2">Level 2 · Find at least 4 words</option>
+        <option value="3">Level 3 · Find at least 6 words</option>
+      </select>
+
+      <button id="generate-button" type="button">Generate board</button>
+      <p id="status-message" role="status" aria-live="polite">
+        Choose a level, then generate a board.
+      </p>
+
+      <div class="how-to-play" aria-labelledby="how-to-play-title">
+        <h3 id="how-to-play-title">How to play</h3>
+        <ol>
+          <li>Click <strong>Generate board</strong>.</li>
+          <li>Click letters in order. Each next letter must touch the last one; diagonals count. Don’t reuse a tile.</li>
+          <li>To undo your selection, click the selected letters in reverse order, from last to first, or press <strong>Clear</strong>.</li>
+          <li>Press <strong>Submit word</strong>, or type a word and press <strong>Submit typed word</strong>.</li>
+          <li>Use <strong>Show possible words</strong> for a hint.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel board-panel" aria-labelledby="board-title">
+  <h2 id="board-title">Letter board</h2>
+  <div id="board" class="board" aria-label="4 by 4 letter board">
+    <p class="board-placeholder">Your board will appear here.</p>
+  </div>
+  <p id="board-info" class="muted"></p>
+</section>
+
+    <section class="panel play-panel" aria-labelledby="your-words-title">
+  <h2 id="your-words-title">Your words</h2>
+
+  <div class="word-entry">
+    <p id="current-word" aria-live="polite">Select letters on the board</p>
+
+    <label for="word-input">Or type a word</label>
+<div class="guess-controls">
+  <input id="word-input" type="text" maxlength="16"
+         placeholder="Type a word" autocomplete="off">
+  <button id="typed-submit-button" type="button">Submit typed word</button>
+</div>
+
+    <div class="guess-controls selection-controls">
+      <button id="clear-selection-button" type="button" disabled>
+        Clear
+      </button>
+      <button id="submit-button" type="button" disabled>
+        Submit word
+      </button>
+    </div>
+
+  </div>
+
+  
+  
+
+  <p class="score-line">Score: <strong id="score">0</strong></p>
+  <ul id="found-words" class="word-list" aria-live="polite"></ul>
+</section>
+
+    <section class="panel solutions-panel" aria-labelledby="solutions-title">
+      <h2 id="solutions-title">Board solutions</h2>
+      <button id="solutions-button" type="button" disabled>
+        Show possible words
+      </button>
+      <ul id="solution-words" class="word-list" hidden></ul>
+    </section>
+  </main>
+</body>
+</html>
