@@ -1,0 +1,3 @@
+templates/*.html linguist-language=HTML
+static/*.css linguist-language=CSS
+static/*.js linguist-language=JavaScript
