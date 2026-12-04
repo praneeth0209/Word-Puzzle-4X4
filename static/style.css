@@ -527,3 +527,124 @@ select:focus-visible {
     font-size: 0.8rem;
   }
 }
+
+/* Dark arcade theme */
+:root {
+  color-scheme: dark;
+  color: #e7eaf5;
+  background: #0c1020;
+}
+
+body {
+  color: #e7eaf5;
+  background:
+    radial-gradient(ellipse at 8% 12%, rgb(116 62 178 / 18%), transparent 30rem),
+    radial-gradient(ellipse at 92% 18%, rgb(14 125 157 / 18%), transparent 32rem),
+    linear-gradient(145deg, #0c1020, #111a2d 55%, #171327);
+}
+
+.page-header {
+  background: linear-gradient(115deg, #342074 0%, #5636a5 48%, #9b3476 100%);
+}
+
+.panel {
+  border-color: #303953;
+  background: #171e31;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 28%);
+}
+
+.panel h2,
+.how-to-play h3 {
+  color: #f1efff;
+}
+
+.controls-panel { background: linear-gradient(145deg, #1a2035, #202039); }
+.board-panel { background: linear-gradient(145deg, #182438, #172a35); }
+.play-panel { background: linear-gradient(145deg, #182b2b, #172535); }
+.solutions-panel { background: linear-gradient(145deg, #2a2231, #252334); }
+
+label,
+.score-line,
+.how-to-play,
+#current-word {
+  color: #e3e7f4;
+}
+
+select,
+input {
+  color: #f2f5ff;
+  border-color: #46516d;
+  background: #101629;
+}
+
+select option {
+  color: #f2f5ff;
+  background: #101629;
+}
+
+#status-message {
+  color: #d5c9ff;
+  background: rgb(111 78 190 / 18%);
+}
+
+.board-placeholder,
+.muted {
+  color: #aab4ca;
+}
+
+.letter-cell,
+.letter-cell:nth-child(4n + 2),
+.letter-cell:nth-child(4n + 3),
+.letter-cell:nth-child(4n) {
+  color: #f1efff;
+  border-color: #56618a;
+  background: linear-gradient(145deg, #252b49, #20334a);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 25%);
+}
+
+.letter-cell:nth-child(4n + 2) {
+  border-color: #754864;
+  background: linear-gradient(145deg, #3a263c, #352639);
+}
+
+.letter-cell:nth-child(4n + 3) {
+  border-color: #367365;
+  background: linear-gradient(145deg, #1e3b3b, #1d3936);
+}
+
+.letter-cell:nth-child(4n) {
+  border-color: #80663e;
+  background: linear-gradient(145deg, #3d3426, #3b3024);
+}
+
+.letter-cell.selected {
+  color: #241506;
+  border-color: #ffbd4a;
+  background: linear-gradient(145deg, #ffd66e, #ffad42);
+}
+
+.how-to-play {
+  border-color: #3a4261;
+  background: linear-gradient(120deg, #202b42, #2a2342);
+}
+
+.selection-controls {
+  border-top-color: #35405b;
+}
+
+#board-info,
+.word-list li {
+  color: #e2dcff;
+  background: linear-gradient(120deg, #30285a, #20374c);
+}
+
+#current-word {
+  border-color: #51447e;
+  background: linear-gradient(110deg, #292344, #1b3544);
+  color: #e5dcff;
+}
+
+.score-line {
+  border-color: #59405e;
+  background: linear-gradient(110deg, #342435, #292442);
+}
